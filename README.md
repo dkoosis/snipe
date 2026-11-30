@@ -4,6 +4,8 @@
 
 Static code navigation for Go, built for LLM tool use. Indexes once, queries in under 50ms, returns structured JSON.
 
+**Frozen (2026-11-30):** snipe gets no new features. Agents call it rarely next to grep, sdlc dropped its risk score because it changed no review decision, and 2025 studies find code maps add only a point or two to solved tasks. It stays installed for review lookups (`impact`, `callers`, `tests`). It goes too when those stop catching anything.
+
 ## Install
 
 ```bash
