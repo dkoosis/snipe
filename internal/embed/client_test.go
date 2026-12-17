@@ -44,7 +44,7 @@ func TestEmbed_SendsRequestAndReturnsEmbeddingsInInputOrder(t *testing.T) {
 			t.Fatalf("unexpected request body: %+v", req)
 		}
 
-		_ = json.NewEncoder(w).Encode(EmbeddingResponse{
+		if err := json.NewEncoder(w).Encode(EmbeddingResponse{
 			Data: []struct {
 				Object    string    `json:"object"`
 				Embedding []float32 `json:"embedding"`
@@ -53,7 +53,9 @@ func TestEmbed_SendsRequestAndReturnsEmbeddingsInInputOrder(t *testing.T) {
 				{Embedding: []float32{9, 9}, Index: 1},
 				{Embedding: []float32{1, 2}, Index: 0},
 			},
-		})
+		}); err != nil {
+			t.Errorf("encode response: %v", err)
+		}
 	}))
 	defer server.Close()
 
@@ -293,7 +295,7 @@ func TestLiveProbe(t *testing.T) {
 
 func TestEmbedOne_ReturnsFirstEmbedding(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		_ = json.NewEncoder(w).Encode(EmbeddingResponse{
+		if err := json.NewEncoder(w).Encode(EmbeddingResponse{
 			Data: []struct {
 				Object    string    `json:"object"`
 				Embedding []float32 `json:"embedding"`
@@ -301,7 +303,9 @@ func TestEmbedOne_ReturnsFirstEmbedding(t *testing.T) {
 			}{
 				{Embedding: []float32{0.1, 0.2, 0.3}, Index: 0},
 			},
-		})
+		}); err != nil {
+			t.Errorf("encode response: %v", err)
+		}
 	}))
 	defer server.Close()
 
